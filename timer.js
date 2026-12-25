@@ -55,6 +55,47 @@
     get('note').textContent = text;
     noteTimeout = setTimeout(() => { get('note').textContent = ''; }, 4500);
   }
+
+  const music = get('soundtrack');
+  const musicButton = get('music');
+  music.volume = 0.55;
+  function syncMusic() {
+    const active = !music.paused && !music.ended && !music.error;
+    musicButton.setAttribute('aria-pressed',String(active));
+    musicButton.title = active ? 'Поставить музыку на паузу' : 'Включить музыку';
+    if (active) document.body.classList.remove('awaiting-music');
+  }
+  async function startMusic(automatic = false) {
+    try {
+      if (music.error) music.load();
+      await music.play();
+    } catch (error) {
+      if (error.name === 'NotAllowedError' && automatic) {
+        document.body.classList.add('awaiting-music');
+      } else if (error.name !== 'AbortError') {
+        showNote('Музыка не запустилась. Нажмите на динамик ещё раз.');
+      }
+    }
+    syncMusic();
+  }
+  for (const event of ['play','pause','ended','error']) music.addEventListener(event, syncMusic);
+  musicButton.addEventListener('click', () => {
+    document.body.classList.remove('awaiting-music');
+    if (music.paused || music.ended || music.error) startMusic();
+    else music.pause();
+  });
+  // Retry a blocked autoplay within the first gesture, before fullscreen consumes it.
+  function unlockMusic(event) {
+    if (!document.body.classList.contains('awaiting-music') || musicButton.contains(event.target)) return;
+    document.body.classList.remove('awaiting-music');
+    startMusic();
+  }
+  document.addEventListener('click', unlockMusic, true);
+  document.addEventListener('keydown', event => {
+    if (event.code === 'KeyF' && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey) unlockMusic(event);
+  }, true);
+  startMusic(true);
+
   async function toggleScreen() {
     try {
       if (fullscreen()) {

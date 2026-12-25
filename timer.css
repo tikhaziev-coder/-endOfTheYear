@@ -65,6 +65,11 @@ button:focus-visible {outline:3px solid #ffc480; outline-offset:4px}
   stroke-linecap:round; stroke-linejoin:round;
 }
 .tool:active {transform:scale(.94)}
+#music[aria-pressed=false] .sound-waves,
+#music[aria-pressed=true] .sound-off {display:none}
+#music .sound-off {stroke:var(--fire);stroke-width:2}
+.awaiting-music {cursor:pointer}
+.awaiting-music #music {border-color:var(--fire)}
 .tool .exit,#snow[aria-pressed=true] .slash,.full .enter {display:none}
 .full .exit {display:block}
 #snow[aria-pressed=false] svg {color:#ced9e7}

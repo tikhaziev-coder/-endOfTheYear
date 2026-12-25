@@ -7,13 +7,21 @@
   <meta name="description" content="Обратный отсчёт до полуночи 1 января 2027 года по местному времени.">
   <title>Таймер конца года</title>
   <link rel="icon" href="comet.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="timer.css">
+  <link rel="stylesheet" href="timer.css?v=2">
 </head>
 <body>
   <div class="night" aria-hidden="true"></div>
+  <audio id="soundtrack" src="soundtrack.mp3" preload="metadata" autoplay></audio>
   <canvas id="sky" aria-hidden="true"></canvas>
   <header>
     <div class="tools">
+      <button class="tool" id="music" type="button" aria-label="Музыка" aria-pressed="false" aria-controls="soundtrack" title="Включить музыку">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/>
+          <path class="sound-off" d="m16 9.5 5 5m0-5-5 5"/>
+        </svg>
+      </button>
       <button class="tool" id="snow" type="button" aria-label="Снег" aria-pressed="true" title="Выключить снег">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path id="branch" d="M12 12V1.6M9.3 3.8 12 6.5l2.7-2.7"/>
@@ -53,6 +61,6 @@
     </div>
     <div id="note" role="status"></div>
   </main>
-  <script src="timer.js"></script>
+  <script src="timer.js?v=2"></script>
 </body>
 </html>
