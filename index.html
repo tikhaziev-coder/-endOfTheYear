@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#041026">
+  <meta name="description" content="Обратный отсчёт до полуночи 1 января 2027 года по местному времени.">
+  <title>Таймер конца года</title>
+  <link rel="icon" href="comet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="timer.css">
+</head>
+<body>
+  <div class="night" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <div class="tools">
+      <button class="tool" id="snow" type="button" aria-label="Снег" aria-pressed="true" title="Выключить снег">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path id="branch" d="M12 12V1.6M9.3 3.8 12 6.5l2.7-2.7"/>
+          <use href="#branch" transform="rotate(60 12 12)"/>
+          <use href="#branch" transform="rotate(120 12 12)"/>
+          <use href="#branch" transform="rotate(180 12 12)"/>
+          <use href="#branch" transform="rotate(240 12 12)"/>
+          <use href="#branch" transform="rotate(300 12 12)"/>
+          <path class="slash" d="M3 3l18 18"/>
+        </svg>
+      </button>
+      <button class="tool" id="expand" type="button" aria-label="На весь экран" title="На весь экран (F)" aria-keyshortcuts="F">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="enter" d="M8.8 3.5H3.5v5.3m11.7-5.3h5.3v5.3M3.5 15.2v5.3h5.3m11.7-5.3v5.3h-5.3"/>
+          <path class="exit" d="M3.5 8.8h5.3V3.5m6.4 0v5.3h5.3M8.8 20.5v-5.3H3.5m17 0h-5.3v5.3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1><span id="intro">До начала нового</span> <span class="ink"><span id="word">pizdeca</span><svg viewBox="0 0 245 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17C45 4 148 -4 230 5l13 3-34-.5 24 2C171 6 72 12 29 19L6 22l6-3-10 1 4-2zM46 20Q114 8 200 11q-78 3-154 9"/></svg></span></h1>
+    <div class="clock" role="timer" aria-label="Осталось до 1 января 2027 года">
+      <div class="unit"><span class="value">00</span><span class="label">дней</span></div>
+      <i aria-hidden="true"></i>
+      <div class="unit"><span class="value">00</span><span class="label">часов</span></div>
+      <i aria-hidden="true"></i>
+      <div class="unit"><span class="value">00</span><span class="label">минут</span></div>
+      <i aria-hidden="true"></i>
+      <div class="unit"><span class="value">00</span><span class="label">секунд</span></div>
+    </div>
+    <div class="aside">
+      <button type="button" id="wish" title="Запустить фейерверк" aria-label="Запустить фейерверк">
+        <svg viewBox="0 0 36 32" aria-hidden="true"><path id="star" d="M20 3C21.5 14 23 15.5 34 17 23 18.5 21.5 20 20 31 18.5 20 17 18.5 6 17 17 15.5 18.5 14 20 3ZM6 .3Q6.6 5.4 12 6 6.6 6.6 6 12 5.4 6.6 0 6 5.4 5.4 6 .3Z"/></svg>
+        <span id="quip">А я просил просто фейерверк…</span>
+        <svg viewBox="0 0 36 32" aria-hidden="true"><use href="#star"/></svg>
+      </button>
+    </div>
+    <div id="note" role="status"></div>
+  </main>
+  <script src="timer.js"></script>
+</body>
+</html>
